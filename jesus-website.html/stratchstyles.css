@@ -1,0 +1,139 @@
+h1 {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: rgb(0, 0, 30);
+    text-align: center;
+    margin-top: 52px;
+    padding-top: 0;          
+    font-size: xx-large;
+}
+
+.center-text {
+    text-align: center;
+}
+
+.hero {
+    background-color: rgb(253, 253, 224);
+    min-height: 100vh;  
+    height: auto;       
+}
+
+.hero-image {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border: 5px solid rgb(0, 0, 30);
+    border-radius: 10px;
+}
+
+.navbar {
+    background-color: rgba(182, 182, 182, 0.8);  
+    font-size: 20px;
+    padding: 15px;
+    position: fixed;            
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.navbar ul {
+    list-style: none;            
+    margin: 0;
+    padding: 0;
+    display: flex;               
+    justify-content: center;
+    gap: 475px;                   
+}
+
+.navbar a {
+    text-decoration: underline;   
+    font-weight: bold;           
+    color: rgb(0, 0, 30);
+    font-size: 18px;
+    font-family: Verdana, sans-serif;
+}
+h2{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: rgb(0, 0, 30);
+    text-align: center;          
+    margin-top: 52px;
+    padding-top: 0;             
+    font-size: x-large;
+}
+.reason-box {
+    font-family: Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: rgb(0, 0, 30);
+    text-align: left;          
+    margin-top: 52px;
+    padding-top: 0;             
+    font-size: large;
+}
+
+.reason-box {
+    border: 3px solid rgb(0, 0, 30);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;   /* optional */
+    background-color: rgb(253, 253, 224); /* matches your theme */
+}
+.reason-box ul {
+    margin-top: 5px;
+}
+
+.scripture-quote{
+    opacity: 0;
+    transition: opacity 0.5s;
+    text-align: center;
+    font-style: italic;
+    font-size: medium;
+    font-family: cursive;
+}
+.scripture-quote:hover{
+    opacity: 1;
+}
+
+h3{
+    font-family: Tahoma, sans-serif;
+    color: rgb(0, 0, 30);
+    text-align: center;          
+    margin-top: 10px;
+    padding-top: 0;             
+    font-size: xx-large;
+    border-bottom: 2px solid rgb(0, 0, 30);
+    margin-left: 100px;
+    margin-right: 100px;
+}
+.tableau-wrapper{
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+h6 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    color: rgb(0, 0, 30);
+    text-align: center;          
+    margin-top: 30px;
+    padding-top: 0;             
+    font-size: xx-large;
+    border-top: 2px solid rgb(0, 0, 30);
+    margin-left: 100px;
+    margin-right: 100px;
+    margin-bottom: 0;
+}
+.resume{
+    background-color: rgba(255, 194, 129, 0.091);
+    font-size: smaller;
+     border: 2px solid black;
+     margin-top: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+footer{
+    background-color: rgba(182, 182, 182, 0.8);
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: small;
+    color: rgb(0, 0, 30);
+    margin-top: 0;
+    margin-bottom: 0;
+}

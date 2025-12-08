@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Scripture Giver</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Nunito", sans-serif;
+      background: radial-gradient(circle at top, #f5f7fb 0%, #e4e8f2 40%, #d8dde9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      color: #222;
+    }
+
+    /* --- NAVIGATION BAR --- */
+    nav {
+      width: 100%;
+      background: #ffffffee;
+      backdrop-filter: blur(8px);
+      position: fixed;
+      top: 0;
+      left: 0;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .nav-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #4b5563;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #111827;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    /* MAIN APP CARD */
+    .app {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.18);
+      max-width: 720px;
+      width: 92%;
+      padding: 2.5rem 2.75rem;
+      margin-top: 8rem;
+    }
+
+    @media (max-width: 600px) {
+      .app {
+        padding: 1.75rem 1.5rem;
+      }
+    }
+
+    .app-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .app-title {
+      font-size: 1.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 0.25rem;
+    }
+
+    .app-subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+    }
+
+    .prompt-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4b5563;
+      margin-bottom: 0.35rem;
+      margin-top: 0.75rem;
+    }
+
+    .prompt-text {
+      font-size: 0.95rem;
+      color: #374151;
+      margin-bottom: 0.75rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      padding: 0.85rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid #d1d5db;
+      font: inherit;
+      line-height: 1.5;
+      color: #111827;
+      background-color: #f9fafb;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+
+    .controls {
+      margin-top: 1.1rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #f9fafb;
+      box-shadow: 0 10px 18px rgba(79, 70, 229, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(79, 70, 229, 0.55);
+    }
+
+    .result {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .result.hidden {
+      display: none;
+    }
+
+    .result-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+    }
+
+    .verse-ref {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #111827;
+      margin-bottom: 0.5rem;
+    }
+
+    .verse-text {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #4b5563;
+      background: #f9fafb;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      border: 1px solid #e5e7eb;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV BAR -->
+  <nav>
+    <div class="nav-title">Scripture Giver</div>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../startbootstrap-grayscale-gh-pages/index.html">Jesus Page</a>
+    </div>
+  </nav>
+
+  <main class="app">
+    <header class="app-header">
+      <h1 class="app-title">Scripture Giver</h1>
+      <p class="app-subtitle">Share your heart, and we’ll show you a verse from the King James Bible that speaks to it.</p>
+    </header>
+
+    <section>
+      <label class="prompt-label" for="userInput">Prompt</label>
+      <p class="prompt-text">Tell me how God could bless you today?</p>
+
+      <textarea id="userInput" placeholder="Type your answer here..."></textarea>
+
+      <div class="controls">
+        <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+        <button type="button" class="btn btn-primary" id="submitBtn">Find Scripture</button>
+      </div>
+    </section>
+
+    <section id="result" class="result hidden">
+      <div class="result-label">Suggested Verse (KJV)</div>
+      <div class="verse-ref" id="verseRef"></div>
+      <div class="verse-text" id="verseText"></div>
+    </section>
+  </main>
+
+  <script>
+    /* SAME JS AS BEFORE — handles scripture selection */
+
+    const scriptureSets = [
+      {
+        keywords: ["peace", "anxious", "worry", "fear", "afraid"],
+        verses: [
+          { ref: "Philippians 4:6–7", text: "Be careful for nothing..." },
+          { ref: "John 14:27", text: "Peace I leave with you..." }
+        ]
+      },
+      {
+        keywords: ["strength", "weak", "tired", "overcome"],
+        verses: [
+          { ref: "Isaiah 40:29–31", text: "He giveth power to the faint..." },
+          { ref: "Philippians 4:13", text: "I can do all things..." }
+        ]
+      },
+      {
+        keywords: ["guidance", "direction", "decisions", "future"],
+        verses: [
+          { ref: "Proverbs 3:5–6", text: "Trust in the Lord..." },
+          { ref: "Psalm 32:8", text: "I will instruct thee..." }
+        ]
+      }
+    ];
+
+    const fallbackVerse = {
+      ref: "Matthew 11:28–29",
+      text: "Come unto me, all ye that labour..."
+    };
+
+    const submitBtn = document.getElementById("submitBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const userInput = document.getElementById("userInput");
+    const result = document.getElementById("result");
+    const verseRef = document.getElementById("verseRef");
+    const verseText = document.getElementById("verseText");
+
+    function findScripture(text) {
+      const lower = text.toLowerCase();
+      let best = null;
+      let score = 0;
+
+      scriptureSets.forEach(set => {
+        let s = 0;
+        set.keywords.forEach(k => { if (lower.includes(k)) s++; });
+        if (s > score) {
+          score = s;
+          best = set;
+        }
+      });
+
+      if (!best) return fallbackVerse;
+      return best.verses[Math.floor(Math.random() * best.verses.length)];
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const value = userInput.value.trim();
+      if (!value) return;
+
+      const verse = findScripture(value);
+      verseRef.textContent = verse.ref;
+      verseText.textContent = verse.text;
+      result.classList.remove("hidden");
+    });
+
+    clearBtn.addEventListener("click", () => {
+      userInput.value = "";
+      result.classList.add("hidden");
+    });
+  </script>
+
+</body>
+</html>
